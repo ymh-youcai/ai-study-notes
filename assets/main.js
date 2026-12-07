@@ -147,3 +147,26 @@
     link.addEventListener("click", closeSidebar);
   });
 })();
+
+/* ============ 滚动淡入动画 ============ */
+(function () {
+  "use strict";
+  document.documentElement.classList.add("js");
+  var targets = document.querySelectorAll(".hero, .section");
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(function (el) { el.classList.add("visible"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.04, rootMargin: "0px 0px -40px 0px" });
+  targets.forEach(function (el) {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+})();
