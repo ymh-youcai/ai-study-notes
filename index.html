@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 应用学习笔记 · 人工智能应用课程实践记录</title>
+  <meta name="description" content="记录《人工智能应用》课程的学习过程：DeepSeek 接入 Codex、用 AI 创建项目、D2RS 作业提交站使用、GitHub Pages 部署上线，以及 Deep Research、Prompt 写作、Markdown、Git 等实战笔记。">
+  <meta name="author" content="ai-notes">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-icon">📒</span>
+      <span class="brand-text">AI 应用学习笔记</span>
+    </a>
+    <nav class="topnav">
+      <a href="#deepseek-codex">DeepSeek × Codex</a>
+      <a href="#submit-homework">作业提交</a>
+      <a href="#deploy-github">部署上线</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="icon-btn" title="切换主题" aria-label="切换主题">🌙</button>
+      <a class="icon-btn repo-link" href="https://github.com/" target="_blank" rel="noopener" title="GitHub 仓库" aria-label="GitHub 仓库">🐙</a>
+      <button id="menuToggle" class="icon-btn menu-toggle" aria-label="打开目录">☰</button>
+    </div>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-title">目录</div>
+      <nav class="toc" id="toc">
+        <a href="#overview" class="toc-link">01 · 课程概览与学习闭环</a>
+        <a href="#tools" class="toc-link">02 · AI 工具注册指南</a>
+        <a href="#deepseek-codex" class="toc-link">03 · DeepSeek 接入 Codex</a>
+        <a href="#create-project" class="toc-link">04 · 用 AI 创建第一个项目</a>
+        <a href="#submit-homework" class="toc-link">05 · 提交作业到 D2RS</a>
+        <a href="#deploy-github" class="toc-link">06 · 部署到 GitHub Pages</a>
+        <a href="#deep-research" class="toc-link">07 · Deep Research 实战</a>
+        <a href="#prompt" class="toc-link">08 · Prompt 写作方法</a>
+        <a href="#markdown" class="toc-link">09 · Markdown 速查</a>
+        <a href="#git" class="toc-link">10 · Git 命令速查</a>
+        <a href="#faq" class="toc-link">11 · 常见问题 FAQ</a>
+      </nav>
+      <div class="sidebar-foot">
+        <p>边学边记，持续更新。</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- ===================== HERO ===================== -->
+      <section class="hero" id="hero">
+        <div class="hero-badge">《人工智能应用》课程 · 实践作品</div>
+        <h1>把每一次动手过程<br>都记成笔记</h1>
+        <p class="hero-sub">
+          从注册 AI 工具、把 DeepSeek 配置进 Codex，到用 AI 创建项目、在 D2RS 提交作业、
+          最后部署到 GitHub Pages 正式上线——这份笔记记录完整的学习路径，也欢迎同学参考。
+        </p>
+        <div class="hero-chips">
+          <span class="chip">🧭 6 次实践作品</span>
+          <span class="chip">🤖 ChatGPT / Gemini / Kimi / Codex</span>
+          <span class="chip">🌐 GitHub Pages 托管</span>
+          <span class="chip">📝 持续更新中</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#overview">开始阅读</a>
+          <a class="btn btn-ghost repo-link" href="https://github.com/" target="_blank" rel="noopener">GitHub 仓库 →</a>
+        </div>
+      </section>
+
+      <!-- ===================== 01 课程概览 ===================== -->
+      <section class="section" id="overview">
+        <div class="section-head">
+          <span class="section-no">01</span>
+          <h2>课程概览与学习闭环</h2>
+        </div>
+        <p class="lead">
+          《人工智能应用》这门课以「作品驱动」为核心：每学一个工具就完成一次实践作品，
+          六次作品构成平时成绩的主体，期末再进行一次情境考试。这门课的关键不是背概念，
+          而是<strong>真正把工具用起来</strong>。
+        </p>
+
+        <h3>考核结构</h3>
+        <div class="card-grid two">
+          <div class="card">
+            <div class="card-title">平时成绩 · 60%</div>
+            <p>6 次 AI 实践作品，每次占 10%。作品采用<strong>量表式同伴互评</strong>：每件作品至少 3 人评价取平均，并设互评质量控制与教师抽查校准。</p>
+          </div>
+          <div class="card">
+            <div class="card-title">考试成绩 · 40%</div>
+            <p>AI 场景综合考试，客观情境题，按能力分布命题——考的是「什么场景、该用什么方法、如何验证」。</p>
+          </div>
+        </div>
+
+        <h3>以作品为驱动的学习闭环</h3>
+        <ol class="flow">
+          <li><strong>课堂学习</strong><span>了解工具与方法论</span></li>
+          <li><strong>AI 实践</strong><span>动手完成作品</span></li>
+          <li><strong>提交作品</strong><span>线上提交系统</span></li>
+          <li><strong>同伴互评</strong><span>每件作品 ≥3 人评价</span></li>
+          <li><strong>观察他人</strong><span>看别人怎么做</span></li>
+          <li><strong>继续学习</strong><span>进入下一轮……期末情境考试</span></li>
+        </ol>
+        <div class="callout tip">
+          <div class="callout-title">💡 互评也是学习</div>
+          <p>认真看别人怎么做，是最快的进步方式之一；互评质量本身也会被校准。所以这份笔记选择<strong>公开托管在 GitHub Pages</strong>，方便同学查看与互评。</p>
+        </div>
+
+        <h3>本学期的工具箱</h3>
+        <table>
+          <thead>
+            <tr><th>工具</th><th>定位</th><th>在本课程中的用途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>ChatGPT</strong></td><td>对话 / Deep Research</td><td>自由对话、选题调研、生成领域地图</td></tr>
+            <tr><td><strong>Gemini</strong></td><td>对话 / Deep Research</td><td>长上下文调研、多模态问答</td></tr>
+            <tr><td><strong>Kimi</strong></td><td>对话 / 长文本</td><td>文献阅读、中文场景调研</td></tr>
+            <tr><td><strong>Codex</strong></td><td>AI 编程助手</td><td>创建网站项目、写代码、改代码（可接入 DeepSeek）</td></tr>
+            <tr><td><strong>DeepSeek</strong></td><td>大模型 API</td><td>配置为 Codex 的后端模型，低成本跑编程任务</td></tr>
+            <tr><td><strong>Obsidian</strong></td><td>本地知识库</td><td>存放调研报告，搭建个人知识库</td></tr>
+            <tr><td><strong>GitHub</strong></td><td>代码托管 / Pages</td><td>作业提交、项目部署、互评展示</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout note">
+          <div class="callout-title">📌 关于这份笔记</div>
+          <p>本站由 AI（Codex / Kimi Code）辅助生成并持续维护，记录了从零上手这些工具的完整过程。所有步骤都经过本人实际验证；涉 Key、学号等隐私信息均已隐去，用 <code>&lt;占位符&gt;</code> 表示，替换为自己的即可。</p>
+        </div>
+      </section>
+
+      <!-- ===================== 02 工具注册 ===================== -->
+      <section class="section" id="tools">
+        <div class="section-head">
+          <span class="section-no">02</span>
+          <h2>AI 工具注册指南</h2>
+        </div>
+        <p class="lead">
+          课程用到的工具都有免费入口。建议用一个<strong>固定邮箱</strong>统一注册，并让所有平台的用户名与
+          GitHub 用户名保持一致——作业提交站要填写 GitHub 用户名，保持一致能减少很多麻烦。
+        </p>
+
+        <h3>注册清单</h3>
+        <table>
+          <thead>
+            <tr><th>工具</th><th>入口</th><th>免费额度 / 方式</th><th>注册要点</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GitHub</strong></td>
+              <td>github.com</td>
+              <td>免费账号即可建公开仓库、开 Pages</td>
+              <td>先注册它；用户名会被作业站和 Pages 地址使用</td>
+            </tr>
+            <tr>
+              <td><strong>ChatGPT</strong></td>
+              <td>chatgpt.com</td>
+              <td>免费版可对话；Deep Research 有免费次数</td>
+              <td>国内网络不可直连，需要稳定的网络环境</td>
+            </tr>
+            <tr>
+              <td><strong>Gemini</strong></td>
+              <td>gemini.google.com</td>
+              <td>免费版可用；Deep Research 免费次数更多</td>
+              <td>需要 Google 账号，同样有网络要求</td>
+            </tr>
+            <tr>
+              <td><strong>Kimi</strong></td>
+              <td>kimi.com</td>
+              <td>国内可直接访问，免费额度充足</td>
+              <td>中文体验好，适合作为备选调研工具</td>
+            </tr>
+            <tr>
+              <td><strong>DeepSeek</strong></td>
+              <td>chat.deepseek.com（对话）<br>platform.deepseek.com（API）</td>
+              <td>对话免费；API 有低价计费与新用户赠送额度</td>
+              <td>API Key 在 platform 后台创建，只显示一次</td>
+            </tr>
+            <tr>
+              <td><strong>Codex</strong></td>
+              <td>见下一节（CLI / 桌面端 / VS Code 插件）</td>
+              <td>可配置 DeepSeek API 后零订阅使用</td>
+              <td>配置文件全端通用，一次配置处处可用</td>
+            </tr>
+            <tr>
+              <td><strong>Obsidian</strong></td>
+              <td>obsidian.md</td>
+              <td>个人使用免费</td>
+              <td>下载桌面端；笔记库保存在本地文件夹</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 两个容易忽略的细节</div>
+          <ul>
+            <li><strong>GitHub 用户名 = 作业身份</strong>：D2RS 提交站用「GitHub 用户名 + 学号」唯一定位你，注册后尽量不要改用户名。</li>
+            <li><strong>网络环境</strong>：ChatGPT / Gemini / GitHub 偶尔访问不稳，机房上课前提前测试；实在打不开就先用 Kimi / DeepSeek 顶上，课后补。</li>
+          </ul>
+        </div>
+
+        <h3>课后任务自检清单</h3>
+        <ul class="checklist">
+          <li>☐ 注册并登录课程全部工具（ChatGPT / Gemini / Kimi / Codex / Obsidian）</li>
+          <li>☐ 完成一次自由对话：任选一个工具，问一个与专业相关的问题</li>
+          <li>☐ 带一个「我想用 AI 解决的问题」到下一次课</li>
+        </ul>
+      </section>
+
+      <!-- ===================== 03 DeepSeek 接入 Codex ===================== -->
+      <section class="section" id="deepseek-codex">
+        <div class="section-head">
+          <span class="section-no">03</span>
+          <h2>把 DeepSeek 配置到 Codex</h2>
+        </div>
+        <p class="lead">
+          Codex 是 OpenAI 推出的 AI 编程助手（命令行 CLI、ChatGPT 桌面端、VS Code 插件三种形态），
+          它通过 Responses API 与模型通信——而 DeepSeek API <strong>原生支持该格式</strong>。
+          所以我们可以把 DeepSeek 配置为 Codex 的后端模型，用很低的 API 成本跑编程任务。
+          三种形态<strong>共用同一份配置文件</strong>，配置一次即可全部生效。
+        </p>
+
+        <h3>整体思路</h3>
+        <ol class="steps">
+          <li>
+            <strong>获取 DeepSeek API Key</strong>
+            <p>打开 <a href="https://platform.deepseek.com" target="_blank" rel="noopener">platform.deepseek.com</a>，注册 / 登录后进入「API Keys」→「创建」。Key 以 <code>sk-</code> 开头，<strong>只完整显示一次</strong>，立即保存好。</p>
+          </li>
+          <li>
+            <strong>安装 Codex 客户端（三选一或都装）</strong>
+            <ul>
+              <li><strong>Codex CLI</strong>（推荐）：需要 Node.js 18+，执行 <code>npm install -g @openai/codex</code>；安装后运行一次 <code>codex</code>，让 <code>~/.codex</code> 目录生成。</li>
+              <li><strong>ChatGPT 桌面端</strong>：官网下载安装，至少启动过一次。</li>
+              <li><strong>VS Code 插件</strong>：扩展商店搜索 Codex（IDE extension）安装。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>写入配置</strong>：推荐用 DeepSeek 官方一键脚本，也可以手动编辑 <code>config.toml</code>（见下）。
+          </li>
+          <li>
+            <strong>验证</strong>：进入任意项目目录运行 <code>codex</code>，确认启动信息里显示 DeepSeek 模型，再让它执行一条多步操作（创建文件 → 编辑 → 运行）确认工具调用正常。
+          </li>
+        </ol>
+
+        <h3>方式一：一键配置脚本（推荐）</h3>
+        <p>DeepSeek 官方提供了一键脚本，自动完成备份旧配置、写入模型目录、更新 config.toml、校验四步。</p>
+        <div class="codeblock">
+          <div class="code-header"><span>Windows PowerShell</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>irm https://cdn.deepseek.com/api-docs/codex-deepseek-setup-en.ps1 | iex</code></pre>
+        </div>
+        <div class="codeblock">
+          <div class="code-header"><span>macOS / Linux 终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>bash &lt;(curl -fsSL https://cdn.deepseek.com/api-docs/codex-deepseek-setup.sh)</code></pre>
+        </div>
+        <p>运行后按菜单选择：选项 1 使用 <code>deepseek-flash</code> 模型（支持图片输入）；选项 2 使用 <code>deepseek-v4-pro</code> 模型（能力更强）；选项 9 恢复 Codex 默认配置。首次运行会提示输入 API Key。</p>
+
+        <h3>方式二：手动编辑配置文件</h3>
+        <p>配置文件路径：<code>~/.codex/config.toml</code>（Windows 即 <code>C:\Users\你的用户名\.codex\config.toml</code>，不存在就新建）。</p>
+        <div class="codeblock">
+          <div class="code-header"><span>~/.codex/config.toml</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>model = "deepseek-flash"
+model_provider = "deepseek"
+preferred_auth_method = "apikey"
+forced_login_method = "api"
+model_reasoning_effort = "high"
+show_raw_agent_reasoning = true
+suppress_unstable_features_warning = true
+model_catalog_json = "~/.codex/models.json"
+
+[features]
+standalone_web_search = true
+
+[model_providers.deepseek]
+name = "deepseek"
+base_url = "https://api.deepseek.com/"
+wire_api = "responses"
+experimental_bearer_token = "&lt;你的 DeepSeek API Key&gt;"
+supports_standalone_web_search = true
+
+[desktop]
+enabled-reasoning-efforts = ["low", "medium", "high", "xhigh", "ultra", "max"]</code></pre>
+        </div>
+        <p>其中 <code>experimental_bearer_token</code> 填你的 API Key。官方脚本还会同步写入模型目录文件 <code>~/.codex/models.json</code>（声明上下文窗口、推理档位、工具调用格式等元数据），手动配置时建议一并按官方文档写入，此处从略。</p>
+
+        <h3>关键字段速查</h3>
+        <table>
+          <thead>
+            <tr><th>字段</th><th>作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>model</code></td><td>默认使用的模型（<code>deepseek-flash</code> 支持图片输入）</td></tr>
+            <tr><td><code>model_provider</code></td><td>模型提供方，对应 <code>[model_providers.deepseek]</code> 这段的 id</td></tr>
+            <tr><td><code>wire_api</code></td><td>通信协议，必须是 <code>"responses"</code>（见下方踩坑）</td></tr>
+            <tr><td><code>experimental_bearer_token</code></td><td>你的 API Key，直接写在配置文件里</td></tr>
+            <tr><td><code>standalone_web_search</code></td><td>启用独立联网搜索（需 Codex 0.164+，按次计费）</td></tr>
+            <tr><td><code>model_reasoning_effort</code></td><td>推理强度：越高思考越深、质量越高、耗时越长</td></tr>
+          </tbody>
+        </table>
+
+        <h3>开始使用与验证</h3>
+        <div class="codeblock">
+          <div class="code-header"><span>终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>cd /path/to/my-project
+codex</code></pre>
+        </div>
+        <p>CLI 里按 <code>Ctrl + T</code> 可查看模型原始思考过程；ChatGPT 桌面端的模型选择器会显示「自定义」或所选模型名；VS Code 插件与 CLI 共用配置，即装即用。</p>
+
+        <div class="callout warn">
+          <div class="callout-title">🕳️ 高频踩坑</div>
+          <ul>
+            <li><strong>报错 <code>Support for the "chat" wire API is deprecated</code></strong>：旧教程写的 <code>wire_api = "chat"</code> 已废弃，新版本会直接报错拒绝启动。改成 <code>wire_api = "responses"</code>，或删除该字段（默认即 responses）。</li>
+            <li><strong>配置后历史会话「消失」</strong>：没丢。Codex 按登录方式分组存放会话，官方订阅与第三方 API 的会话分属两组，只显示当前匹配的一组。恢复原配置并重启客户端即可看到。</li>
+            <li><strong>401 / Unauthorized</strong>：Key 复制错了（多了空格、少了字符）或账户欠费。去 platform 后台重新生成一把再试。</li>
+            <li><strong>API Key 千万别提交到公开仓库</strong>：<code>config.toml</code> 在用户主目录里不会被提交，但如果你在项目里另存了 Key，务必加进 <code>.gitignore</code>。泄露后立刻去后台吊销重建。</li>
+            <li><strong>关闭联网搜索</strong>：在 config.toml 顶层加一行 <code>web_search = "disabled"</code> 并重启，避免产生 Search/Fetch 计费。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 04 创建项目 ===================== -->
+      <section class="section" id="create-project">
+        <div class="section-head">
+          <span class="section-no">04</span>
+          <h2>用 AI 创建第一个项目</h2>
+        </div>
+        <p class="lead">
+          配置好 DeepSeek × Codex 后，第一件事就是让它帮你「从无到有」创建一个项目。
+          本课程的项目是一个静态网站（也就是你现在看到的这个笔记站）。整个过程不需要你写一行代码，
+          你只需要<strong>把需求说清楚</strong>。
+        </p>
+
+        <h3>第一步：建一个空文件夹作为项目</h3>
+        <div class="codeblock">
+          <div class="code-header"><span>终端（Git Bash / PowerShell 均可）</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>mkdir ai-notes
+cd ai-notes</code></pre>
+        </div>
+
+        <h3>第二步：启动 Codex，用自然语言描述需求</h3>
+        <div class="codeblock">
+          <div class="code-header"><span>终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>codex</code></pre>
+        </div>
+        <p>进入交互界面后，直接用人话描述你要什么。例如本站的第一条需求：</p>
+        <div class="codeblock">
+          <div class="code-header"><span>发给 Codex 的需求</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>帮我创建一个静态网站「AI 应用学习笔记」，用来记录我的人工智能应用课程学习过程。
+要求：
+1. 纯 HTML/CSS/JS，不需要构建工具，方便直接部署到 GitHub Pages；
+2. 左侧固定目录 + 右侧正文，支持深色/浅色模式切换；
+3. 内容分区：课程概览、DeepSeek 配置 Codex、创建项目、提交作业、部署上线；
+4. 代码块带一键复制按钮，正文中文。</code></pre>
+        </div>
+
+        <h3>第三步：审查 → 批准 → 验收</h3>
+        <ol class="steps">
+          <li><strong>审查</strong>：Codex 会给出计划（要创建哪些文件），确认无误后批准执行。</li>
+          <li><strong>迭代</strong>：第一轮结果通常不完美，继续用自然语言提修改意见，比如「目录滚动时高亮当前章节」「移动端把侧边目录收进汉堡菜单」。</li>
+          <li><strong>验收</strong>：在本地起个服务预览效果。</li>
+        </ol>
+        <div class="codeblock">
+          <div class="code-header"><span>终端（本地预览）</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code># 任选其一
+python -m http.server 8000        # 有 Python 的话
+npx serve .                       # 有 Node 的话
+# 然后浏览器打开 http://localhost:8000</code></pre>
+        </div>
+
+        <h3>一次性非交互模式</h3>
+        <p>如果需求很短、想要「问一句就出结果」，可以用 <code>codex exec</code> 非交互执行：</p>
+        <div class="codeblock">
+          <div class="code-header"><span>终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>codex exec "在当前目录创建一个 index.html，标题为『我的第一个 AI 项目』，正文写一句今天日期"</code></pre>
+        </div>
+
+        <h3>项目结构长什么样</h3>
+        <p>完成后项目大致如下，一个初学友好的静态站结构：</p>
+        <div class="codeblock">
+          <div class="code-header"><span>项目目录</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>ai-notes/
+├── index.html          # 主页面（所有笔记内容都在里面，分区展示）
+├── assets/
+│   ├── style.css       # 样式
+│   └── main.js         # 交互：主题切换 / 目录高亮 / 复制按钮
+└── README.md           # 仓库说明</code></pre>
+        </div>
+
+        <div class="callout tip">
+          <div class="callout-title">💡 把需求说清楚的小公式</div>
+          <p><strong>目标 + 技术约束 + 内容结构 + 风格偏好</strong>。宁可多写两行背景，也不要只丢一句「做个网站」——你给的信息越具体，返工越少。这也是第 08 节 Prompt 写作方法的核心。</p>
+        </div>
+      </section>
+
+      <!-- ===================== 05 提交作业 ===================== -->
+      <section class="section" id="submit-homework">
+        <div class="section-head">
+          <span class="section-no">05</span>
+          <h2>提交作业到 D2RS 作业提交站</h2>
+        </div>
+        <p class="lead">
+          课程的作业通过 <strong>D2RS 2026 Autumn 作业提交站</strong>在线提交（地址形如
+          <code>d2rs-2026autumn.github.io</code>）。它的特别之处：填写表单后，
+          提交站会<strong>自动在你的 GitHub 账号上创建提交（Pull Request）</strong>，
+          把作业文件写进课程仓库——所以提交前必须确保已经注册并登录 GitHub。
+        </p>
+
+        <h3>提交前的准备</h3>
+        <ul class="checklist">
+          <li>☐ 已注册 GitHub，且记得自己的用户名（提交站的定位字段）</li>
+          <li>☐ 已登录课程提交站（一般通过 GitHub 授权登录）</li>
+          <li>☐ 作业正文已按 Markdown 写好（本地或 Obsidian 里先写好再粘贴）</li>
+        </ul>
+
+        <h3>完整提交流程</h3>
+        <ol class="steps">
+          <li>
+            <strong>打开提交站，进入当前作业的「在线填写作业」</strong>
+            <p>页面顶部会显示当前作业的要求（如「选题调研」「字数范围」等），先读一遍再动笔。</p>
+          </li>
+          <li>
+            <strong>填写身份信息</strong>
+            <ul>
+              <li><strong>GitHub 用户名</strong>：例如 <code>octocat</code>，必须和登录账号一致；</li>
+              <li><strong>学号（唯一用户 ID）</strong>：课程要求的学号格式；</li>
+              <li><strong>姓名或公开昵称</strong>：会显示在作业网站上，不要填电话、邮箱等敏感信息；</li>
+              <li><strong>本次提交标题</strong>：一句话说明，例如「从问题到可复现记录」。</li>
+            </ul>
+          </li>
+          <li>
+            <strong>粘贴 Markdown 正文</strong>
+            <p>作业站会给定结构模板，按三级标题分段填写，例如：</p>
+            <div class="codeblock">
+              <div class="code-header"><span>作业正文模板（Markdown）</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>## 研究问题
+
+（你想调研的问题是什么？为什么值得调研？）
+
+## 检索与检验
+
+（用了什么工具检索？检索词是什么？抽查了哪几条引用、结果是否可信？）
+
+## 关键发现与课题启示
+
+（核心发现 3 条 + 对你课题/学习的启发）</code></pre>
+            </div>
+          </li>
+          <li>
+            <strong>看「实时检查」全部通过</strong>
+            <p>表单下方会逐项校验：GitHub 用户名有效、学号格式正确、标题与正文符合字数、文件大小在限制内、公开提交确认已勾选。<strong>全部变绿</strong>才算合格。</p>
+          </li>
+          <li>
+            <strong>点击「完成检查并继续」→ 跳转 GitHub 页面</strong>
+            <p>提交站会帮你在课程仓库里预填好文件内容（路径形如 <code>submissions/&lt;学号&gt;-&lt;用户名&gt;/week-01-deep-research.md</code>）。</p>
+          </li>
+          <li>
+            <strong>在 GitHub 上完成三步</strong>
+            <ol class="sub-steps">
+              <li>点击 <strong>Commit changes</strong>（提交更改）；</li>
+              <li>点击 <strong>Propose changes</strong>（提议更改）；</li>
+              <li>填写标题并点击 <strong>Create Pull Request</strong>（创建拉取请求）。</li>
+            </ol>
+            <p>机器人会自动处理后续流程。看到 PR 创建成功，本次提交就完成了。</p>
+          </li>
+        </ol>
+
+        <h3>这些细节容易丢分</h3>
+        <ul>
+          <li><strong>字数与结构</strong>：正文有上下限（例如 50–500 字），且必须包含指定的小标题，缺一不可；</li>
+          <li><strong>文件大小</strong>：粘贴的正文换算成文件后要在限制范围内（例如 1.5 KB – 25 KB），图片多的内容注意压缩；</li>
+          <li><strong>公开确认</strong>：必须勾选「确认作业将会公开展示，且内容不包含手机号、邮箱、密码等敏感信息」；</li>
+          <li><strong>互评环节</strong>：每件作品需要至少 3 位同学评价，提交后记得回去给同学互评。</li>
+        </ul>
+
+        <div class="callout warn">
+          <div class="callout-title">🕳️ 常见卡点</div>
+          <ul>
+            <li><strong>「实时检查」卡住不通过</strong>：多数是学号格式或 GitHub 用户名写错；用户名区分大小写，直接复制自己主页 URL 里的那段最保险。</li>
+            <li><strong>跳转 GitHub 后找不到按钮</strong>：需要在浏览器里已登录 GitHub；手机操作更方便——微信里点开提交站，到 GitHub 步骤时「在浏览器打开」。</li>
+            <li><strong>重复提交</strong>：同一作业重新提交会覆盖/更新同一个文件路径，标题里注明「第几次修订」更清楚。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 06 部署到 GitHub Pages ===================== -->
+      <section class="section" id="deploy-github">
+        <div class="section-head">
+          <span class="section-no">06</span>
+          <h2>把项目部署到 GitHub Pages</h2>
+        </div>
+        <p class="lead">
+          项目做好后，把它放到互联网上让所有人都能访问——GitHub Pages 是最适合静态网站的免费方案：
+          仓库即网站，<strong>push 即发布</strong>。最终你的笔记会拥有一个永久地址：
+          <code>https://&lt;你的用户名&gt;.github.io/&lt;仓库名&gt;/</code>。
+        </p>
+
+        <h3>方式一：网页操作（零命令行）</h3>
+        <ol class="steps">
+          <li><strong>创建仓库</strong>：GitHub 首页 → 右上角 + → New repository → 名字填 <code>ai-study-notes</code> → 选 Public（Pages 免费且同学可访问）→ 勾选「Add a README file」→ Create。</li>
+          <li><strong>上传文件</strong>：仓库页 → Add file → Upload files → 把本地的 <code>index.html</code>、<code>assets/</code> 拖进去 → Commit changes。文件夹直接拖入即可，GitHub 会自动保持目录结构。</li>
+          <li><strong>开启 Pages</strong>：仓库 → <strong>Settings</strong> → 左侧 <strong>Pages</strong> → Source 选 <strong>Deploy from a branch</strong> → 分支选 <code>main</code>、目录选 <code>/(root)</code> → Save。</li>
+          <li><strong>等待 1–10 分钟</strong>，访问 <code>https://&lt;用户名&gt;.github.io/ai-study-notes/</code>，上线 🎉</li>
+        </ol>
+        <div class="callout tip">
+          <div class="callout-title">💡 仓库名的小知识</div>
+          <p>如果仓库名取成 <code>&lt;用户名&gt;.github.io</code>，网站地址会变成根域名 <code>https://&lt;用户名&gt;.github.io/</code>（不用带仓库名），一个账号只能有一个这样的仓库。课程作业用带仓库名的子路径就够。</p>
+        </div>
+
+        <h3>方式二：git 命令行（推荐，贴合课程）​</h3>
+        <p>在项目文件夹里依次执行：</p>
+        <div class="codeblock">
+          <div class="code-header"><span>终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code># 1. 初始化本地仓库
+git init -b main
+
+# 2. 把全部文件加入暂存区
+git add .
+
+# 3. 提交，写一句说明
+git commit -m "feat: 初始化 AI 应用学习笔记网站"
+
+# 4. 关联你的 GitHub 仓库（换成你的用户名）
+git remote add origin https://github.com/&lt;你的用户名&gt;/ai-study-notes.git
+
+# 5. 推送到 GitHub
+git push -u origin main</code></pre>
+        </div>
+        <p>推送成功后，同样到 Settings → Pages 选择从 <code>main</code> 分支部署。之后每次更新只需要三步：</p>
+        <div class="codeblock">
+          <div class="code-header"><span>终端（每次更新）</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>git add .
+git commit -m "update: 更新学习笔记"
+git push</code></pre>
+        </div>
+
+        <h3>验证与排查</h3>
+        <ul>
+          <li><strong>怎么知道部署好了</strong>：仓库 → Actions 页签里能看到 Pages 的构建记录；绿色 ✓ 即成功。Pages 设置页顶部也会显示最终网址。</li>
+          <li><strong>404 怎么办</strong>：确认仓库是 Public；确认 Settings → Pages 的分支/目录选对；确认文件名是 <code>index.html</code> 且在最外层（或 assets 引用的路径大小写一致）。</li>
+          <li><strong>样式/脚本没生效</strong>：九成是路径大小写问题（GitHub Pages 区分大小写，Windows 本地不区分）。检查 <code>assets/style.css</code> 这类引用是否完全一致。</li>
+          <li><strong>更新后页面没变</strong>：浏览器强刷（Ctrl+F5）清缓存；确认 push 成功；Actions 里构建完成后再看。</li>
+        </ul>
+
+        <div class="callout note">
+          <div class="callout-title">📌 本机网络情况记录（真实踩坑）</div>
+          <p>我所在的机房/宿舍网络直连 <code>github.com</code> 不稳定，但 <code>api.github.com</code> 与 <code>*.github.io</code> 可以访问。这种情况下：网页上传、命令行 push 可能失败，但用 <strong>GitHub REST API（Contents / Git Data API）+ 访问令牌</strong>依然能完成建仓库、传文件、开 Pages 全套操作；已部署网站的访问与更新不受影响。这也是为什么把网站托管在 Pages 很稳——浏览侧永远畅通。</p>
+        </div>
+      </section>
+
+      <!-- ===================== 07 Deep Research ===================== -->
+      <section class="section" id="deep-research">
+        <div class="section-head">
+          <span class="section-no">07</span>
+          <h2>Deep Research 实战：一次完整调研</h2>
+        </div>
+        <p class="lead">
+          「选一个陌生主题，完成一次完整调研」是课程的典型课堂任务，也是 Deep Research 类功能的看家场景。
+          它不再是聊一句答一句，而是<strong>自动检索大量来源、交叉验证后输出一份带引用的报告</strong>。
+          ChatGPT、Gemini、Kimi 都有对应功能。
+        </p>
+
+        <h3>课堂任务流程（约 25 分钟）</h3>
+        <ol class="steps">
+          <li><strong>选题</strong>：选一个感兴趣但陌生的主题（可与导师方向相关，也可纯粹出于好奇）。参考：环境 DNA（eDNA）监测、碳汇核算方法、土壤修复的微生物技术、农业面源污染模型、合成生物学的环境应用……</li>
+          <li><strong>写 Prompt</strong>：仿照课堂模板，写清「我是谁 + 交付物 + 八个维度」（见下）。</li>
+          <li><strong>启动 Deep Research</strong>：在 ChatGPT / Gemini / Kimi 中任选一个启动。</li>
+          <li><strong>等待期间别干等</strong>：观察它的检索过程，记录来源数量与类型（论文、新闻、官网、数据库……）。</li>
+          <li><strong>抽查引用</strong>：报告生成后，随机点开 2–3 条引用，判断是否真实可信。</li>
+          <li><strong>归档</strong>：报告存入 Obsidian 知识库，作为作业素材。</li>
+        </ol>
+
+        <h3>「八维度」调研 Prompt 模板</h3>
+        <div class="codeblock">
+          <div class="code-header"><span>发给 Deep Research 的 Prompt</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>我是一名环境科学方向的研究生，正在为一个陌生主题做快速摸底调研。
+请就主题「&lt;你的主题&gt;」输出一份调研报告，覆盖以下八个维度：
+1. 核心概念与关键术语
+2. 发展脉络（重要时间节点与里程碑）
+3. 主流技术路线 / 方法对比
+4. 代表性研究机构与主要企业
+5. 标志性成果与关键论文
+6. 应用场景与典型案例
+7. 争议、局限与研究空白
+8. 未来 3–5 年的趋势判断
+
+要求：每个关键结论都给出处；不确定的信息明确标注；最后附参考文献列表。</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">💡 完成标准对照</div>
+          <ul>
+            <li>报告已生成且覆盖八个维度；</li>
+            <li>至少抽查过 2 条引用的真实性；</li>
+            <li>报告已存入 Obsidian 知识库。</li>
+          </ul>
+        </div>
+
+        <h3>遇到问题怎么办</h3>
+        <table>
+          <thead>
+            <tr><th>问题</th><th>对策</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>某一维度过空</td><td>追问：「请补充第 X 部分，重点放在……」</td></tr>
+            <tr><td>引用打不开 / 对不上</td><td>换来源，让它重找：「第 X 条引用无法访问，请替换为可核实的来源」</td></tr>
+            <tr><td>内容太深看不懂</td><td>追加：「用研究生能懂的语言重写第 X 部分，多举例子」</td></tr>
+            <tr><td>来源类型单一</td><td>明确要求：「至少包含 N 篇学术论文、M 个权威机构来源」</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 引用必须抽查</div>
+          <p>AI 会「一本正经地编造」看起来很像真的文献（幻觉）。凡是写进作业的结论，引用至少要抽 2–3 条亲手点开验证；验证不了的不要写进「检索与检验」小节——这正是课程考核里「如何验证」的能力点。</p>
+        </div>
+      </section>
+
+      <!-- ===================== 08 Prompt 写作 ===================== -->
+      <section class="section" id="prompt">
+        <div class="section-head">
+          <span class="section-no">08</span>
+          <h2>Prompt 写作方法</h2>
+        </div>
+        <p class="lead">
+          同一款 AI，会提问的人能得到好十倍的结果。Prompt（提示词）不是咒语，而是一份
+          <strong>微型需求文档</strong>。这门课里它直接决定作品质量。
+        </p>
+
+        <h3>通用公式：五要素</h3>
+        <table>
+          <thead>
+            <tr><th>要素</th><th>作用</th><th>示例片段</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>角色</strong></td><td>让 AI 进入合适的状态</td><td>「你是一名熟悉环境科学的科研助理」</td></tr>
+            <tr><td><strong>任务</strong></td><td>说清要做什么</td><td>「帮我调研 eDNA 监测技术」</td></tr>
+            <tr><td><strong>上下文</strong></td><td>背景信息越足，结果越准</td><td>「我在准备课程作业，需要 500 字以内的报告」</td></tr>
+            <tr><td><strong>约束</strong></td><td>边界条件</td><td>「引用必须真实可查，不确定就标注」</td></tr>
+            <tr><td><strong>输出格式</strong></td><td>减少二次整理</td><td>「按八个维度分节，每节 3 条要点」</td></tr>
+          </tbody>
+        </table>
+
+        <h3>三个进阶技巧</h3>
+        <ol class="steps">
+          <li><strong>先让 AI 反问你</strong>：「在开始前，先向我提 3 个能帮助你做得更好的问题」——用一轮问答补齐它缺的信息。</li>
+          <li><strong>分步交付</strong>：大任务拆成「先大纲 → 再逐节扩写 → 最后润色」，每步都可纠偏，比一次性要全文可控得多。</li>
+          <li><strong>让 AI 自检</strong>：「检查上文，列出你不太确定的事实和理由」——主动暴露幻觉点。</li>
+        </ol>
+
+        <div class="callout tip">
+          <div class="callout-title">💡 本课程的实战模板</div>
+          <p>「<strong>我是谁 + 交付物 + 八维度</strong>」——课堂任务模板和第 07 节的调研模板都是它的变体。作业提交站的正文（研究问题 / 检索与检验 / 关键发现与课题启示）也可以看成一种固定 Prompt 结构。</p>
+        </div>
+      </section>
+
+      <!-- ===================== 09 Markdown ===================== -->
+      <section class="section" id="markdown">
+        <div class="section-head">
+          <span class="section-no">09</span>
+          <h2>Markdown 速查</h2>
+        </div>
+        <p class="lead">
+          Markdown 是 AI 时代的「通用排版语言」：作业提交站正文用它、Obsidian 笔记用它、
+          GitHub 的 README 也用它。5 分钟就能掌握日常所需的 80%。
+        </p>
+
+        <h3>常用语法对照</h3>
+        <table>
+          <thead>
+            <tr><th>效果</th><th>写法</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>标题</td><td><code># 一级</code>　<code>## 二级</code>　<code>### 三级</code></td></tr>
+            <tr><td>加粗 / 斜体</td><td><code>**加粗**</code>　<code>*斜体*</code></td></tr>
+            <tr><td>无序列表</td><td><code>- 项目一</code>（每行以 <code>-</code> 开头）</td></tr>
+            <tr><td>有序列表</td><td><code>1. 第一步</code>（数字 + 点）</td></tr>
+            <tr><td>行内代码</td><td><code>`git push`</code></td></tr>
+            <tr><td>代码块</td><td>三个反引号包裹，首行可写语言名：<code>```bash</code></td></tr>
+            <tr><td>链接</td><td><code>[显示文字](https://网址)</code></td></tr>
+            <tr><td>图片</td><td><code>![说明](图片地址)</code></td></tr>
+            <tr><td>引用</td><td><code>&gt; 引用的内容</code></td></tr>
+            <tr><td>表格</td><td><code>| 表头 | 表头 |</code> 换行 <code>|---|---|</code></td></tr>
+            <tr><td>任务列表</td><td><code>- [ ] 待办</code>　<code>- [x] 已完成</code></td></tr>
+            <tr><td>分隔线</td><td><code>---</code>（单独一行）</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout tip">
+          <div class="callout-title">💡 写作业的实用细节</div>
+          <ul>
+            <li>提交站字数统计的是<strong>正文纯文本</strong>，语法符号基本不占字数，放心排版；</li>
+            <li>表格很占体积，正文别堆太多大表格，避免超出文件大小限制；</li>
+            <li>粘进提交站前，先在支持 Markdown 的编辑器（Obsidian、VS Code）里预览一遍。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 10 Git 速查 ===================== -->
+      <section class="section" id="git">
+        <div class="section-head">
+          <span class="section-no">10</span>
+          <h2>Git 命令速查</h2>
+        </div>
+        <p class="lead">
+          Git 是「代码的时光机」：每次提交都是一份可回溯的快照。这门课里它管着两样东西——
+          你的笔记网站仓库，以及课程作业仓库里的提交记录。
+        </p>
+
+        <h3>高频命令</h3>
+        <table>
+          <thead>
+            <tr><th>命令</th><th>作用</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>git init -b main</code></td><td>在当前文件夹初始化仓库（分支名 main）</td></tr>
+            <tr><td><code>git clone &lt;地址&gt;</code></td><td>把远程仓库克隆到本地</td></tr>
+            <tr><td><code>git status</code></td><td>查看哪些文件变了、哪些还没提交</td></tr>
+            <tr><td><code>git add .</code></td><td>把当前目录所有变更加入暂存区</td></tr>
+            <tr><td><code>git commit -m "说明"</code></td><td>提交快照，附一句说明</td></tr>
+            <tr><td><code>git log --oneline</code></td><td>查看提交历史（简洁模式）</td></tr>
+            <tr><td><code>git diff</code></td><td>查看还没暂存的具体改动</td></tr>
+            <tr><td><code>git pull</code></td><td>把远程的新提交拉到本地</td></tr>
+            <tr><td><code>git push</code></td><td>把本地提交推到远程</td></tr>
+            <tr><td><code>git remote -v</code></td><td>查看关联的远程仓库地址</td></tr>
+            <tr><td><code>git branch / git switch &lt;分支&gt;</code></td><td>查看分支 / 切换分支</td></tr>
+          </tbody>
+        </table>
+
+        <h3>日常更新网站的三板斧</h3>
+        <div class="codeblock">
+          <div class="code-header"><span>终端</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>git add .
+git commit -m "update: 补充第 X 节笔记"
+git push</code></pre>
+        </div>
+
+        <h3>第一次使用前的配置</h3>
+        <div class="codeblock">
+          <div class="code-header"><span>终端（只需一次）</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>git config --global user.name "你的 GitHub 用户名"
+git config --global user.email "你的邮箱"</code></pre>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-title">🕳️ 两个安全提醒</div>
+          <ul>
+            <li><strong>密钥不进仓库</strong>：API Key、密码等一旦 push 进公开仓库就等于泄露，即使后来删除也会留在历史记录里。项目里建一个 <code>.gitignore</code> 文件，把 <code>.env</code>、<code>config.toml</code> 等排除在外。</li>
+            <li><strong>提交说明写人话</strong>：「update」之外的说明（如「补充 DeepSeek 配置踩坑」）过两周自己看得懂，同学也看得懂。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== 11 FAQ ===================== -->
+      <section class="section" id="faq">
+        <div class="section-head">
+          <span class="section-no">11</span>
+          <h2>常见问题 FAQ</h2>
+        </div>
+        <p class="lead">把自己和同学踩过的坑汇总在这里，持续补充。</p>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>GitHub 打不开 / 时好时坏怎么办？</summary>
+            <p>这是国内网络的常态，按优先级试：① 换网络（手机热点通常最稳）；② 用 GitHub 官方 APP 或手机浏览器操作；③ 本机只需要部署/更新时，走 <code>api.github.com</code> 的 REST API 方式（本笔记站最初就是这种方式部署的）；④ 仅浏览已部署的网站不受影响，<code>*.github.io</code> 一般畅通。</p>
+          </details>
+          <details class="faq-item">
+            <summary>DeepSeek API 余额怎么算？会花很多吗？</summary>
+            <p>DeepSeek API 按 token 计费，对话类编程任务的消耗很小（通常每次几厘到几分钱），新用户有赠送额度。在 platform.deepseek.com 后台可以随时看用量、充余额、设消费上限。担心超支就设上限 + 不用时删除 Key。</p>
+          </details>
+          <details class="faq-item">
+            <summary>Codex 启动后卡在登录 / 要求 ChatGPT 账号？</summary>
+            <p>说明配置没生效，仍在走官方登录流程。检查 <code>~/.codex/config.toml</code> 里的 <code>preferred_auth_method = "apikey"</code> 与 <code>forced_login_method = "api"</code> 是否写上，以及 <code>[model_providers.deepseek]</code> 段的 <code>experimental_bearer_token</code> 是否填对。改完重启 Codex。</p>
+          </details>
+          <details class="faq-item">
+            <summary>作业提交站的「实时检查」有一项始终不过？</summary>
+            <p>按顺序排查：GitHub 用户名是否和登录账号完全一致（区分大小写）→ 学号格式是否符合课程要求 → 标题/正文字数是否达标且包含规定小标题 → 文件大小是否超限 → 公开确认是否勾选。都没问题就刷新页面重试或换浏览器。</p>
+          </details>
+          <details class="faq-item">
+            <summary>Pages 部署成功但访问 404？</summary>
+            <p>按清单排查：仓库是否 Public；Settings → Pages 的分支和目录是否选对（main / root）；入口文件名是否 <code>index.html</code>；资源路径大小写是否与仓库完全一致；最后强制刷新（Ctrl+F5）。新仓库首次部署最多等 10 分钟。</p>
+          </details>
+          <details class="faq-item">
+            <summary>AI 给的引用/代码看起来对，能直接用吗？</summary>
+            <p>不能直接信，要验证。引用：抽 2–3 条亲手点开，核作者、标题、年份、结论是否一致。代码：先本地跑通再提交；涉及密钥的代码先检查是否硬编码了 Key。这也是期末情境考试「如何验证」的考点。</p>
+          </details>
+          <details class="faq-item">
+            <summary>Obsidian 知识库怎么起步？</summary>
+            <p>① 官网下载安装；② 新建仓库选本地文件夹（建议放同步盘以外的纯本地目录）；③ 把 Deep Research 报告、课堂模板都存成 Markdown 文件；④ 用 <code>[[双链]]</code> 把主题串起来，用标签 #课程 #待办 分类；⑤ 每份报告开头用固定模板（主题 / 日期 / 工具 / 核心结论 / 待验证）。</p>
+          </details>
+          <details class="faq-item">
+            <summary>互评时该看什么？怎么评得专业？</summary>
+            <p>三步：① 看流程是否完整（工具真的用了、步骤可复现）；② 看证据（引用抽查过没有、截图/命令是否真实）；③ 给一条具体建议（哪个环节可以更好），而不是只打分。量表打分之外的具体反馈，对被评者和自己都是学习。</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p class="footer-line">📒 AI 应用学习笔记 · 《人工智能应用》课程实践作品</p>
+        <p class="footer-line">由 <span id="footerAuthor">学习者</span> 用 AI 辅助创建并持续维护 · 内容持续更新中</p>
+        <p class="footer-line">
+          <a class="repo-link" href="https://github.com/" target="_blank" rel="noopener">GitHub 仓库</a>
+          <span class="dot">·</span>
+          <a class="repo-link" href="https://github.com/" target="_blank" rel="noopener">编辑此页</a>
+          <span class="dot">·</span>
+          <span id="footerYear"></span>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <button id="backToTop" class="back-to-top" aria-label="回到顶部">↑</button>
+  <div class="backdrop" id="backdrop"></div>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
