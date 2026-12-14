@@ -7,7 +7,7 @@
   <meta name="description" content="记录《人工智能应用》课程的学习过程：DeepSeek 接入 Codex、项目创建与部署、AI4S、Skill、MCP、RAG、余弦相似度，以及油菜施肥智能体 Skill 的设计、验证与发布实践。">
   <meta name="author" content="ai-notes">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css?v=20261214a">
+  <link rel="stylesheet" href="assets/style.css?v=20261214b">
 </head>
 <body>
   <div class="progress-bar" id="progressBar"></div>
@@ -744,20 +744,21 @@ git config --global user.email "你的邮箱"</code></pre>
       <section class="section" id="ai4s-skill">
         <div class="section-head">
           <span class="section-no">11</span>
-          <h2>AI4S 与智能体技能：从概念到自定义 Skill</h2>
+          <h2>AI4S：先部署自己的 Skill，再学习 MCP / Agent / RAG</h2>
         </div>
         <p class="lead">
-          本次课的主线是「AI4S → 自己的技能」：先弄清 Agent、Skill、MCP、RAG 分别解决什么问题，
-          再把一个真实领域需求封装成可复用的 Skill。下面的实践对象是湖北省油菜施肥智能体，
-          从资料筛选、目录设计、结构校验，一直做到 GitHub 发布和真实克隆验证。
+          本次课先动手部署一个自己的 Skill，下半节课再学习 MCP / Agent / RAG。
+          这样的顺序让我们先拥有一个可以运行的成果，再回头拆解它为什么能够工作：
+          Skill 提供可复用的工作流程，MCP 连接外部工具，RAG 提供检索证据，Agent 负责组织和执行。
+          实践对象是湖北省油菜施肥智能体，从资料筛选、目录设计、结构校验，一直做到 GitHub 发布和真实克隆验证。
         </p>
         <div class="callout note">
-          <div class="callout-title">📌 本节学习目标 · 更新于 2026-12-14</div>
+          <div class="callout-title">📌 本节学习目标 · 按课堂顺序修订于 2026-12-14</div>
           <ul>
+            <li>能按官方目录规范创建、验证并发布一个 Skill；</li>
             <li>能解释 AI4S 中为什么要形成自己的领域技能；</li>
             <li>能区分 Agent、Skill、MCP 与 RAG 的职责；</li>
-            <li>会计算并正确解释向量余弦相似度；</li>
-            <li>能按官方目录规范创建、验证并发布一个 Skill。</li>
+            <li>理解为什么用夹角余弦比较向量方向，以及 θ 趋近于 0 的含义。</li>
           </ul>
         </div>
 
@@ -789,7 +790,7 @@ git config --global user.email "你的邮箱"</code></pre>
           </div>
         </div>
 
-        <h3>2. Agent、Skill、MCP、RAG 各管什么</h3>
+        <h3>2. 下半节课：Agent、Skill、MCP、RAG 各管什么</h3>
         <table>
           <thead>
             <tr><th>概念</th><th>核心职责</th><th>本次实践中的例子</th></tr>
@@ -817,10 +818,16 @@ Agent：拆解任务、决定步骤并检查结果
           RAG 原始论文则把预训练模型的参数化记忆与外部非参数化记忆结合起来，改善知识密集型任务中的回答与溯源能力。
         </p>
 
-        <h3>3. RAG 与余弦相似度</h3>
+        <h3>3. 下半节课：RAG 与余弦相似度</h3>
         <p>
-          在常见的向量检索中，查询和文档片段先被转换成向量，再计算它们的相似程度。
-          白板上的夹角 θ 对应余弦相似度：夹角越小，余弦值通常越大，表示向量方向越接近。
+          在常见的向量检索中，查询 A 和候选文档 B 会先被转换成向量，再比较它们的方向是否接近。
+          白板上的夹角 θ 就是理解这个比较过程的入口。
+        </p>
+        <p>
+          直接比较 A、B 的长度，或直接把 A 到 B 的距离 <code>||A-B||</code> 当作统一标准，
+          会受到文本尺度、向量长度和模型表示方式的影响，难以在不同内容之间通用；
+          不同 embedding 模型生成的向量空间通常也不能直接混用。因此，课堂改用它们的夹角余弦，
+          把比较重点从“有多长、离多远”转为“方向是否一致”。
         </p>
         <div class="codeblock">
           <div class="code-header"><span>余弦相似度公式</span><button class="copy-btn" type="button">复制</button></div>
@@ -829,9 +836,9 @@ Agent：拆解任务、决定步骤并检查结果
 其中 A · B 是点积，||A|| 和 ||B|| 是向量长度。
 两个向量都不应为零向量。</code></pre>
         </div>
-        <p>用一个可以直接手算的例子：</p>
+        <p>先用一个可以直接手算的例子：</p>
         <div class="codeblock">
-          <div class="code-header"><span>计算示例</span><button class="copy-btn" type="button">复制</button></div>
+          <div class="code-header"><span>计算示例：方向接近</span><button class="copy-btn" type="button">复制</button></div>
 <pre><code>A = [1, 1]
 B = [2, 1]
 
@@ -841,9 +848,22 @@ A · B = 1×2 + 1×1 = 3
 
 cos(θ) = 3 / (√2 × √5) ≈ 0.9487</code></pre>
         </div>
+        <p>再看“长度不同，但方向相同”的情况：</p>
+        <div class="codeblock">
+          <div class="code-header"><span>计算示例：长度不影响方向判断</span><button class="copy-btn" type="button">复制</button></div>
+<pre><code>A = [1, 1]
+C = [2, 2] = 2A
+
+||C|| = 2||A||，所以 C 的长度是 A 的 2 倍。
+但是 C 与 A 同向，因此 cos(A, C) = 1。</code></pre>
+        </div>
+        <div class="callout tip">
+          <div class="callout-title">💡 当 θ 趋近于 0 时</div>
+          <p><code>cos(θ) → 1</code>，A、B 的方向趋于一致，可以近似看作同向共线。当 θ = 0 时，如果一个向量是另一个向量的正数倍，它们长度可以不同，但余弦相似度仍为 1。余弦值描述的是方向相似程度，并不是 A 到 B 的实际距离。</p>
+        </div>
         <div class="callout warn">
-          <div class="callout-title">⚠️ 相似不等于正确</div>
-          <p>较高的余弦相似度只说明查询与文本在向量空间中更接近，不能证明内容真实、权威或适用于当前县和当前物候。农业问答还需要来源分级、年份与区域过滤、原文引用和独立问题集评测。</p>
+          <div class="callout-title">⚠️ 同向共线不等于内容完全正确</div>
+          <p>即使两个向量方向相同，也不能据此证明文本语义完全一致、事实真实或适用于当前县和当前物候。农业问答还需要来源分级、年份与区域过滤、原文引用和独立问题集评测。</p>
         </div>
 
         <h3>4. 课堂检索案例：嘉立创 EDA 的 MCP 入口</h3>
@@ -872,7 +892,8 @@ lceda-pro doc api</code></pre>
           <p>这里记录的是课堂检索结果和官方文档示例，本次并未在本机安装或运行嘉立创 EDA。真正接入时应继续核对客户端版本、运行模式、返回的 <code>ok</code> 与 <code>value</code> 字段，以及 MCP 服务的访问控制。</p>
         </div>
 
-        <h3>5. 实战：创建湖北油菜施肥智能体 Skill</h3>
+        <h3>5. 回看前半节课：创建湖北油菜施肥智能体 Skill</h3>
+        <p>有了这些概念，再回到前半节课的实际部署过程，就更容易看清每一步在整条链路中的作用。</p>
         <ol class="steps">
           <li>
             <strong>先定义任务，而不是先写提示词</strong>
@@ -1034,6 +1055,6 @@ disableModelInvocation: false
   <button id="backToTop" class="back-to-top" aria-label="回到顶部">↑</button>
   <div class="backdrop" id="backdrop"></div>
 
-  <script src="assets/main.js?v=20261214a"></script>
+  <script src="assets/main.js?v=20261214b"></script>
 </body>
 </html>

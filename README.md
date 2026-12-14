@@ -13,7 +13,7 @@
 - 提交作业到 D2RS 作业提交站（完整流程与易错点）
 - 部署到 GitHub Pages（网页操作 + git 命令行）
 - 扩展专题：Deep Research 实战、Prompt 写作、Markdown 速查、Git 速查、FAQ
-- AI4S 与智能体技能：Agent / Skill / MCP / RAG、余弦相似度、嘉立创 EDA 案例，以及油菜施肥智能体 Skill 的设计、验证与发布
+- AI4S 与智能体技能：按“先部署 Skill，再学习 MCP / Agent / RAG”的课堂顺序，记录余弦相似度、嘉立创 EDA 案例，以及油菜施肥智能体 Skill 的设计、验证与发布
 
 ## 技术说明
 
