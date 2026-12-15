@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI 应用学习笔记 · 人工智能应用课程实践记录</title>
-  <meta name="description" content="记录《人工智能应用》课程的学习过程：DeepSeek 接入 Codex、项目创建与部署、AI4S、Skill、MCP、RAG、余弦相似度，以及油菜施肥智能体 Skill 的设计、验证与发布实践。">
+  <meta name="description" content="记录《人工智能应用》课程的学习过程：DeepSeek 接入 Codex、项目创建与部署、AI4S、Skill、MCP、RAG，以及油菜施肥智能体 Skill 的设计、验证与发布实践。">
   <meta name="author" content="ai-notes">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%92%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/style.css?v=20261214b">
@@ -753,18 +753,17 @@ git config --global user.email "你的邮箱"</code></pre>
           实践对象是湖北省油菜施肥智能体，从资料筛选、目录设计、结构校验，一直做到 GitHub 发布和真实克隆验证。
         </p>
         <div class="callout note">
-          <div class="callout-title">📌 本节学习目标 · 按课堂顺序修订于 2026-12-14</div>
+          <div class="callout-title">📌 本节学习目标 · 按课堂顺序修订于 2026-12-15</div>
           <ul>
             <li>能按官方目录规范创建、验证并发布一个 Skill；</li>
             <li>能解释 AI4S 中为什么要形成自己的领域技能；</li>
-            <li>能区分 Agent、Skill、MCP 与 RAG 的职责；</li>
-            <li>理解为什么用夹角余弦比较向量方向，以及 θ 趋近于 0 的含义。</li>
+            <li>能区分 Agent、Skill、MCP 与 RAG 的职责。</li>
           </ul>
         </div>
 
         <figure class="lesson-figure">
-          <img src="assets/images/ai4s-whiteboard.jpg" alt="课堂白板：AI4S 到自己的技能、MCP/Agent/RAG，以及向量夹角与余弦相似度示意" loading="lazy">
-          <figcaption>课堂白板：AI4S、MCP / Agent / RAG，以及用向量夹角理解余弦相似度。</figcaption>
+          <img src="assets/images/ai4s-whiteboard.jpg" alt="课堂白板：AI4S 到自己的技能，MCP / Agent / RAG 等板书" loading="lazy">
+          <figcaption>课堂白板：AI4S 到自己的技能，MCP / Agent / RAG。</figcaption>
         </figure>
 
         <h3>1. AI4S 为什么需要“自己的技能”</h3>
@@ -818,55 +817,7 @@ Agent：拆解任务、决定步骤并检查结果
           RAG 原始论文则把预训练模型的参数化记忆与外部非参数化记忆结合起来，改善知识密集型任务中的回答与溯源能力。
         </p>
 
-        <h3>3. 下半节课：RAG 与余弦相似度</h3>
-        <p>
-          在常见的向量检索中，查询 A 和候选文档 B 会先被转换成向量，再比较它们的方向是否接近。
-          白板上的夹角 θ 就是理解这个比较过程的入口。
-        </p>
-        <p>
-          直接比较 A、B 的长度，或直接把 A 到 B 的距离 <code>||A-B||</code> 当作统一标准，
-          会受到文本尺度、向量长度和模型表示方式的影响，难以在不同内容之间通用；
-          不同 embedding 模型生成的向量空间通常也不能直接混用。因此，课堂改用它们的夹角余弦，
-          把比较重点从“有多长、离多远”转为“方向是否一致”。
-        </p>
-        <div class="codeblock">
-          <div class="code-header"><span>余弦相似度公式</span><button class="copy-btn" type="button">复制</button></div>
-<pre><code>cos(θ) = A · B / (||A|| × ||B||)
-
-其中 A · B 是点积，||A|| 和 ||B|| 是向量长度。
-两个向量都不应为零向量。</code></pre>
-        </div>
-        <p>先用一个可以直接手算的例子：</p>
-        <div class="codeblock">
-          <div class="code-header"><span>计算示例：方向接近</span><button class="copy-btn" type="button">复制</button></div>
-<pre><code>A = [1, 1]
-B = [2, 1]
-
-A · B = 1×2 + 1×1 = 3
-||A|| = √(1² + 1²) = √2
-||B|| = √(2² + 1²) = √5
-
-cos(θ) = 3 / (√2 × √5) ≈ 0.9487</code></pre>
-        </div>
-        <p>再看“长度不同，但方向相同”的情况：</p>
-        <div class="codeblock">
-          <div class="code-header"><span>计算示例：长度不影响方向判断</span><button class="copy-btn" type="button">复制</button></div>
-<pre><code>A = [1, 1]
-C = [2, 2] = 2A
-
-||C|| = 2||A||，所以 C 的长度是 A 的 2 倍。
-但是 C 与 A 同向，因此 cos(A, C) = 1。</code></pre>
-        </div>
-        <div class="callout tip">
-          <div class="callout-title">💡 当 θ 趋近于 0 时</div>
-          <p><code>cos(θ) → 1</code>，A、B 的方向趋于一致，可以近似看作同向共线。当 θ = 0 时，如果一个向量是另一个向量的正数倍，它们长度可以不同，但余弦相似度仍为 1。余弦值描述的是方向相似程度，并不是 A 到 B 的实际距离。</p>
-        </div>
-        <div class="callout warn">
-          <div class="callout-title">⚠️ 同向共线不等于内容完全正确</div>
-          <p>即使两个向量方向相同，也不能据此证明文本语义完全一致、事实真实或适用于当前县和当前物候。农业问答还需要来源分级、年份与区域过滤、原文引用和独立问题集评测。</p>
-        </div>
-
-        <h3>4. 课堂检索案例：嘉立创 EDA 的 MCP 入口</h3>
+        <h3>3. 课堂检索案例：嘉立创 EDA 的 MCP 入口</h3>
         <figure class="lesson-figure">
           <img src="assets/images/jlceda-mcp-search.jpg" alt="课堂电脑屏幕：搜索嘉立创 MCP，结果包含 MCP Bridge、嘉立创 EDA MCP Server 和命令行客户端文档" loading="lazy">
           <figcaption>课堂检索案例：从“嘉立创 MCP”找到 EDA 扩展与命令行客户端资料。</figcaption>
@@ -892,7 +843,7 @@ lceda-pro doc api</code></pre>
           <p>这里记录的是课堂检索结果和官方文档示例，本次并未在本机安装或运行嘉立创 EDA。真正接入时应继续核对客户端版本、运行模式、返回的 <code>ok</code> 与 <code>value</code> 字段，以及 MCP 服务的访问控制。</p>
         </div>
 
-        <h3>5. 回看前半节课：创建湖北油菜施肥智能体 Skill</h3>
+        <h3>4. 回看前半节课：创建湖北油菜施肥智能体 Skill</h3>
         <p>有了这些概念，再回到前半节课的实际部署过程，就更容易看清每一步在整条链路中的作用。</p>
         <ol class="steps">
           <li>
@@ -921,7 +872,7 @@ lceda-pro doc api</code></pre>
           </li>
         </ol>
 
-        <h3>6. 本次 Skill 的目录与 frontmatter 实例</h3>
+        <h3>5. 本次 Skill 的目录与 frontmatter 实例</h3>
         <p>仓库：<a href="https://github.com/ymh-youcai/rapeseed-fertilizer-agent-skill" target="_blank" rel="noopener">ymh-youcai/rapeseed-fertilizer-agent-skill</a>（私有仓库，需要相应访问权限）。</p>
         <div class="codeblock">
           <div class="code-header"><span>项目目录</span><button class="copy-btn" type="button">复制</button></div>
@@ -954,7 +905,7 @@ disableModelInvocation: false
 <pre><code>/skill:rapeseed-fertilizer-hubei 根据2025年湖北NE验证研究，检查当前NE参数并提出回放验证方案</code></pre>
         </div>
 
-        <h3>7. 发布结果与证据链</h3>
+        <h3>6. 发布结果与证据链</h3>
         <table>
           <thead>
             <tr><th>验证项目</th><th>实际结果</th></tr>
@@ -973,7 +924,7 @@ disableModelInvocation: false
           <p>“生成了文件”只完成第一步。还要依次确认：结构符合官方规范、Agent 能加载、远端内容一致、换一个新目录仍能获取和运行。这个证据链同样适用于 RAG、MCP 工具和其他 AI4S 项目。</p>
         </div>
 
-        <h3>8. 课后练习：做一个自己的 Skill</h3>
+        <h3>7. 课后练习：做一个自己的 Skill</h3>
         <ul class="checklist">
           <li>☐ 选择一个真实、重复发生的任务，写清触发场景、交付物和验收标准</li>
           <li>☐ 阅读目标 Agent 的官方 Skill 文档，并研究两个真实实例</li>
